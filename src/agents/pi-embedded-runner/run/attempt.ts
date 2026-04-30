@@ -1066,6 +1066,7 @@ export async function runEmbeddedAttempt(
       workspaceDir: effectiveWorkspace,
       cwd: effectiveWorkspace,
       runtime: {
+        sessionKey: params.sessionKey,
         host: machineName,
         os: `${os.type()} ${os.release()}`,
         arch: os.arch(),

@@ -179,6 +179,8 @@ function buildMemorySection(params: {
   includeMemorySection?: boolean;
   availableTools: Set<string>;
   citationsMode?: MemoryCitationsMode;
+  agentId?: string;
+  sessionKey?: string;
 }) {
   if (params.isMinimal || params.includeMemorySection === false) {
     return [];
@@ -186,6 +188,8 @@ function buildMemorySection(params: {
   return buildMemoryPromptSection({
     availableTools: params.availableTools,
     citationsMode: params.citationsMode,
+    agentId: params.agentId,
+    sessionKey: params.sessionKey,
   });
 }
 
@@ -485,6 +489,7 @@ export function buildAgentSystemPrompt(params: {
   nativeCommandGuidanceLines?: string[];
   runtimeInfo?: {
     agentId?: string;
+    sessionKey?: string;
     host?: string;
     os?: string;
     arch?: string;
@@ -700,6 +705,8 @@ export function buildAgentSystemPrompt(params: {
     includeMemorySection: params.includeMemorySection,
     availableTools,
     citationsMode: params.memoryCitationsMode,
+    agentId: runtimeInfo?.agentId,
+    sessionKey: runtimeInfo?.sessionKey,
   });
   const docsSection = buildDocsSection({
     docsPath: params.docsPath,
@@ -1028,6 +1035,7 @@ export function buildAgentSystemPrompt(params: {
 export function buildRuntimeLine(
   runtimeInfo?: {
     agentId?: string;
+    sessionKey?: string;
     host?: string;
     os?: string;
     arch?: string;

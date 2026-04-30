@@ -421,9 +421,11 @@ describe("Engine contract tests", () => {
   });
 
   it("builds a normalized memory system prompt addition from the active memory prompt path", () => {
-    registerMemoryPromptSection(({ citationsMode }) => [
+    registerMemoryPromptSection(({ citationsMode, agentId, sessionKey }) => [
       "## Memory Recall",
       `citations=${citationsMode ?? "auto"}`,
+      `agent=${agentId ?? "missing"}`,
+      `session=${sessionKey ?? "missing"}`,
       "",
     ]);
 
@@ -431,8 +433,10 @@ describe("Engine contract tests", () => {
       buildMemorySystemPromptAddition({
         availableTools: new Set(["memory_search"]),
         citationsMode: "off",
+        agentId: "main",
+        sessionKey: "agent:main:discord:channel:123",
       }),
-    ).toBe("## Memory Recall\ncitations=off");
+    ).toBe("## Memory Recall\ncitations=off\nagent=main\nsession=agent:main:discord:channel:123");
   });
 
   it("returns undefined when the active memory prompt path contributes nothing", () => {

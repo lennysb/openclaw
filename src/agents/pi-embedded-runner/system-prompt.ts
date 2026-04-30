@@ -42,6 +42,7 @@ export function buildEmbeddedSystemPrompt(params: {
   nativeCommandGuidanceLines?: string[];
   runtimeInfo: {
     agentId?: string;
+    sessionKey?: string;
     host: string;
     os: string;
     arch: string;

@@ -5,6 +5,8 @@ import type { MemorySearchManager } from "../memory-host-sdk/host/types.js";
 export type MemoryPromptSectionBuilder = (params: {
   availableTools: Set<string>;
   citationsMode?: MemoryCitationsMode;
+  agentId?: string;
+  sessionKey?: string;
 }) => string[];
 
 export type MemoryCorpusSearchResult = {
@@ -204,10 +206,9 @@ export function registerMemoryPromptSupplement(
   memoryPluginState.promptSupplements = next;
 }
 
-export function buildMemoryPromptSection(params: {
-  availableTools: Set<string>;
-  citationsMode?: MemoryCitationsMode;
-}): string[] {
+export function buildMemoryPromptSection(
+  params: Parameters<MemoryPromptSectionBuilder>[0],
+): string[] {
   const primary = normalizeMemoryPromptLines(
     memoryPluginState.capability?.capability.promptBuilder?.(params) ??
       memoryPluginState.promptBuilder?.(params) ??
